@@ -1,0 +1,21 @@
+{
+  "name": "my-tui",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@opentui/core": "^0.5.11",
+    "@opentui/core-win32-x64": "^0.9.19",
+    "jsnes": "^2.1.0"
+  },
+  "scripts": {
+    "start": "bun run index.ts",
+    "compilar": "bun build --compile --minify index.ts --outfile dist/terminal-illnes"
+  }
+}

@@ -1,0 +1,22 @@
+# Dependencias y compilados
+node_modules/
+dist/
+.env
+
+# ROMs (tienen derechos de autor)
+roms/
+*.nes
+*.unf
+*.unif
+
+# Archivos locales que no pertenecen al proyecto
+diagnostico-audio.ts
+hydra.restore
+jlad
+cd/
+wget/
+https:/
+Claude outputs/
+
+# Ruta local de tus ROMs
+rom-directory.json

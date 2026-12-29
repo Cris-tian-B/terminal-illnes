@@ -1,0 +1,35 @@
+# Compila los ejecutables y los publica en GitHub Releases al subir una etiqueta v*
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  crear:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+
+  compilar:
+    needs: crear
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            archivo: terminal-illnes-linux-x64
+          - os: windows-latest
+            archivo: terminal-illnes-windows-x64.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun build --compile --minify index.ts --outfile dist/${{ matrix.archivo }}
+      - run: gh release upload "${{ github.ref_name }}" dist/${{ matrix.archivo }}
