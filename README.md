@@ -1,3 +1,4 @@
+
 # terminal illNES
 
 Emulador de NES que corre directamente en la terminal, hecho con [openTUI](https://opentui.com/) y [jsnes](https://jsnes.org/).
@@ -8,6 +9,12 @@ Emulador de NES que corre directamente en la terminal, hecho con [openTUI](https
 - Ejecutable único, sin instalar dependencias
 
 ## Descargar y ejecutar
+
+<img width="1079" height="644" alt="illnes-menu" src="https://github.com/user-attachments/assets/8d500fb6-456f-45ef-9087-106951b6b5d4" />
+
+<img width="1079" height="644" alt="illnes-metroid" src="https://github.com/user-attachments/assets/ac0afca6-fadb-40ef-8092-f2d003369eea" />
+
+<img width="1079" height="644" alt="illnes-kirby" src="https://github.com/user-attachments/assets/52adc373-b8c2-404f-a622-2926d08632ae" />
 
 Descarga el archivo de tu sistema desde la sección **Releases** del repositorio.
 
